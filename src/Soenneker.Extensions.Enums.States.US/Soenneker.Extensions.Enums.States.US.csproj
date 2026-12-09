@@ -45,6 +45,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Enums.States.US" Version="11.0.126" />
+        <PackageReference Include="Soenneker.Enums.States.US" Version="11.0.128" />
     </ItemGroup>
 </Project>
