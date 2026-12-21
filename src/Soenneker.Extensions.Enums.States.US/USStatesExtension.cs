@@ -24,59 +24,72 @@ public static class USStatesExtension
         if (code.Length != 2)
             return code;
 
-        return (code[0], code[1]) switch
-        {
-            ('A', 'L') => "Alabama",
-            ('A', 'K') => "Alaska",
-            ('A', 'Z') => "Arizona",
-            ('A', 'R') => "Arkansas",
-            ('C', 'A') => "California",
-            ('C', 'O') => "Colorado",
-            ('C', 'T') => "Connecticut",
-            ('D', 'E') => "Delaware",
-            ('F', 'L') => "Florida",
-            ('G', 'A') => "Georgia",
-            ('H', 'I') => "Hawaii",
-            ('I', 'D') => "Idaho",
-            ('I', 'L') => "Illinois",
-            ('I', 'N') => "Indiana",
-            ('I', 'A') => "Iowa",
-            ('K', 'S') => "Kansas",
-            ('K', 'Y') => "Kentucky",
-            ('L', 'A') => "Louisiana",
-            ('M', 'E') => "Maine",
-            ('M', 'D') => "Maryland",
-            ('M', 'A') => "Massachusetts",
-            ('M', 'I') => "Michigan",
-            ('M', 'N') => "Minnesota",
-            ('M', 'S') => "Mississippi",
-            ('M', 'O') => "Missouri",
-            ('M', 'T') => "Montana",
-            ('N', 'E') => "Nebraska",
-            ('N', 'V') => "Nevada",
-            ('N', 'H') => "New Hampshire",
-            ('N', 'J') => "New Jersey",
-            ('N', 'M') => "New Mexico",
-            ('N', 'Y') => "New York",
-            ('N', 'C') => "North Carolina",
-            ('N', 'D') => "North Dakota",
-            ('O', 'H') => "Ohio",
-            ('O', 'K') => "Oklahoma",
-            ('O', 'R') => "Oregon",
-            ('P', 'A') => "Pennsylvania",
-            ('R', 'I') => "Rhode Island",
-            ('S', 'C') => "South Carolina",
-            ('S', 'D') => "South Dakota",
-            ('T', 'N') => "Tennessee",
-            ('T', 'X') => "Texas",
-            ('U', 'T') => "Utah",
-            ('V', 'T') => "Vermont",
-            ('V', 'A') => "Virginia",
-            ('W', 'A') => "Washington",
-            ('W', 'V') => "West Virginia",
-            ('W', 'I') => "Wisconsin",
-            ('W', 'Y') => "Wyoming",
-            _ => code
-        };
+        int row = code[0] - 'A';
+        int column = code[1] - 'A';
+        if ((uint)row >= 26 || (uint)column >= 26)
+            return code;
+
+        return _names[row * 26 + column] ?? code;
+    }
+
+    private static readonly string?[] _names = CreateNames();
+
+    private static string?[] CreateNames()
+    {
+        var names = new string?[26 * 26];
+        void Set(string code, string name) => names[(code[0] - 'A') * 26 + code[1] - 'A'] = name;
+
+        Set("AL", "Alabama");
+        Set("AK", "Alaska");
+        Set("AZ", "Arizona");
+        Set("AR", "Arkansas");
+        Set("CA", "California");
+        Set("CO", "Colorado");
+        Set("CT", "Connecticut");
+        Set("DE", "Delaware");
+        Set("FL", "Florida");
+        Set("GA", "Georgia");
+        Set("HI", "Hawaii");
+        Set("ID", "Idaho");
+        Set("IL", "Illinois");
+        Set("IN", "Indiana");
+        Set("IA", "Iowa");
+        Set("KS", "Kansas");
+        Set("KY", "Kentucky");
+        Set("LA", "Louisiana");
+        Set("ME", "Maine");
+        Set("MD", "Maryland");
+        Set("MA", "Massachusetts");
+        Set("MI", "Michigan");
+        Set("MN", "Minnesota");
+        Set("MS", "Mississippi");
+        Set("MO", "Missouri");
+        Set("MT", "Montana");
+        Set("NE", "Nebraska");
+        Set("NV", "Nevada");
+        Set("NH", "New Hampshire");
+        Set("NJ", "New Jersey");
+        Set("NM", "New Mexico");
+        Set("NY", "New York");
+        Set("NC", "North Carolina");
+        Set("ND", "North Dakota");
+        Set("OH", "Ohio");
+        Set("OK", "Oklahoma");
+        Set("OR", "Oregon");
+        Set("PA", "Pennsylvania");
+        Set("RI", "Rhode Island");
+        Set("SC", "South Carolina");
+        Set("SD", "South Dakota");
+        Set("TN", "Tennessee");
+        Set("TX", "Texas");
+        Set("UT", "Utah");
+        Set("VT", "Vermont");
+        Set("VA", "Virginia");
+        Set("WA", "Washington");
+        Set("WV", "West Virginia");
+        Set("WI", "Wisconsin");
+        Set("WY", "Wyoming");
+
+        return names;
     }
 }
